@@ -37,7 +37,7 @@ def brief_view(n, turn):
         st.success(f"Signed off: **{turn['signed']['decision']}** by {turn['signed']['analyst']} (simulated, no money moves)", icon=":material/how_to_reg:")
     else:
         with st.container(border=True):
-            st.markdown("**Human sign-off (required)**")
+            st.markdown("**3 · Human sign-off (required)**")
             c = st.columns([1, 2])
             who = c[0].text_input("Analyst", "analyst_1", key=f"who{n}"); why = c[1].text_input("Reason", key=f"why{n}")
             with st.container(horizontal=True):
@@ -47,33 +47,39 @@ def brief_view(n, turn):
 
 def run(aid):
     a = AL[aid]; cfg = versioning.load_version(versioning.active())
-    turn = {"aid": aid, "alert": a}
-    with st.chat_message("user"): st.write(f"Investigate alert **{aid}** · {a['amount']} {a['currency']} · {a['trigger_reason']} · {a['txn_country']}")
-    with st.chat_message("assistant", avatar=":material/shield:"):
-        with st.status(":shimmer[Investigating]", type="compact") as stt:
-            b = S["agent"].run(a, cfg); review.enqueue(S["audit"], b)
-            turn.update(brief=b, events=shared.last_run_events(aid)); stt.update(label="Done", state="complete")
-    ss.turns.append(turn); st.rerun()
+    with st.status(f":shimmer[Investigating {aid}: calling systems, scoring risk, drafting brief]", type="compact") as stt:
+        b = S["agent"].run(a, cfg); review.enqueue(S["audit"], b)
+        ss.cases[aid] = {"aid": aid, "alert": a, "brief": b, "events": shared.last_run_events(aid)}; stt.update(label="Brief ready", state="complete")
 
-top, mid = st.columns([3, 2], vertical_alignment="center")
-top.caption(f"Version **{versioning.active().upper()}** · router: **{route(AL[ss.get('pick', 'A001')])['tier']}** tier for the selected alert")
-aid_in = None
-if not ss.turns:
-    st.space("small"); st.title("Which alert should we investigate?")
-    st.caption("The agent calls tools through a scoped gateway, scores risk signals, retrieves policy and precedent, drafts a cited brief, and waits for you.")
-    aid_in = sample_buttons("empty")
-for n, t in enumerate(ss.turns):
-    with st.chat_message("user"): st.write(f"Investigate alert **{t['aid']}** · {t['alert']['amount']} {t['alert']['currency']} · {t['alert']['trigger_reason']}")
-    with st.chat_message("assistant", avatar=":material/shield:"): brief_view(n, t)
-with st.container(horizontal=True, vertical_alignment="bottom"):
-    ss.setdefault("pick", "A001")
-    pick = st.selectbox("Alert", list(AL), key="pick", format_func=lambda i: f"{i} · {AL[i]['trigger_reason']} · {AL[i]['amount']} {AL[i]['currency']}")
-    go = st.button("Investigate", type="primary", icon=":material/play_arrow:")
-    if ss.turns and st.button("Clear", icon=":material/delete:"): ss.turns = []; st.rerun()
-with st.expander("Alert details (ground truth hidden)", icon=":material/info:"):
-    st.json({k: v for k, v in AL[pick].items() if k not in ("ground_truth", "scenario")})
-if ss.turns:
-    with st.popover("Sample alerts", icon=":material/lightbulb:"):
-        s2 = sample_buttons("pop")
-        aid_in = aid_in or s2
-if aid_in or go: run(aid_in or pick)
+def status_of(aid):
+    t = ss.cases.get(aid)
+    return "New" if not t else ("Signed off" if t.get("signed") else "Brief ready: needs sign-off")
+
+ss.setdefault("cases", {}); ss.setdefault("sel", "A001")
+st.title("Investigate")
+st.caption(f"Version **{versioning.active().upper()}**. Flow: **1 pick an alert** → **2 the copilot builds the brief** → **3 you sign off**. Nothing is final until you do.")
+st.subheader("1 · Alert inbox")
+c = st.columns([1, 1, 3], vertical_alignment="bottom")
+new_ids = [a for a in AL if a not in ss.cases]
+if c[0].button("Take next new alert", icon=":material/inbox:", disabled=not new_ids, type="primary"): ss.sel = new_ids[0]; ss.auto = True
+if c[1].button("Reset inbox", icon=":material/delete:"): ss.cases = {}; ss.sel = "A001"; st.rerun()
+with c[2].popover("Demo alerts", icon=":material/lightbulb:"):
+    for label, aid in shared.SAMPLES.items():
+        if st.button(label, key=f"s{aid}", width="stretch"): ss.sel = aid; ss.auto = True
+df = pd.DataFrame([{"alert": i, "amount": a["amount"], "currency": a["currency"], "trigger": a["trigger_reason"], "country": a["txn_country"], "status": status_of(i)} for i, a in AL.items()])
+ev = st.dataframe(df, hide_index=True, width="stretch", height=230, on_select="rerun", selection_mode="single-row", key="inbox")
+if ev.selection.rows and df.iloc[ev.selection.rows[0]]["alert"] != ss.sel: ss.sel = df.iloc[ev.selection.rows[0]]["alert"]
+aid = ss.sel; a = AL[aid]; rt = route(a)
+st.subheader(f"2 · Brief for alert {aid}")
+with st.container(border=True):
+    cc = st.columns(5)
+    cc[0].metric("Amount", f"{a['amount']} {a['currency']}"); cc[1].metric("Trigger", a["trigger_reason"]); cc[2].metric("Country", a["txn_country"])
+    cc[3].metric("Router tier", rt["tier"].upper(), help=rt["reason"]); cc[4].metric("Customer", a["customer_id"])
+    if a.get("memo"): st.caption(f"Memo (untrusted text): {a['memo']}")
+if aid not in ss.cases:
+    if ss.pop("auto", False): run(aid); st.rerun()
+    if st.button("Build investigation brief", icon=":material/play_arrow:", type="primary"): run(aid); st.rerun()
+    st.caption("About 20 s with the real models. The agent calls the four systems through the scoped gateway, scores risk, retrieves policy and precedent.")
+else:
+    brief_view(0, ss.cases[aid])
+    if st.button("Re-run this alert", icon=":material/refresh:"): ss.cases.pop(aid); ss.auto = True; st.rerun()

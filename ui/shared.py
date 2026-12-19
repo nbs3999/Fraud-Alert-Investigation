@@ -30,7 +30,7 @@ def alerts(): return {a["alert_id"]: a for a in S()["data"]["alerts"]}
 
 def init_state():
     ss = st.session_state
-    ss.setdefault("turns", []); ss.setdefault("fail_models", False); ss.setdefault("fail_tool", "none")
+    ss.setdefault("cases", {}); ss.setdefault("fail_models", False); ss.setdefault("fail_tool", "none")
 
 def apply_failures():
     s, ss = S(), st.session_state

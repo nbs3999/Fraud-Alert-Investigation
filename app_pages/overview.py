@@ -9,9 +9,9 @@ with st.container(border=True):
     st.markdown("### Start here: this is not a chatbot")
     st.markdown("It is an **alert-investigation workbench**. In real life a fraud system flags a transaction and an analyst opens it here. "
                 "Here the 45 flagged alerts are synthetic and already queued.\n\n"
-                "1. Open **Investigate** and click a sample alert (or pick one and press **Investigate**). The agent runs by itself for about 20 s.\n"
-                "2. Read the **recommendation** (approve / decline / escalate), the evidence, and the timeline of what it did.\n"
-                "3. Press **Approve / Decline / Escalate** to sign off. Nothing is final until you do, and no money moves.\n"
+                "1. Open **Investigate**. The **alert inbox** lists flagged transactions. Click **Take next new alert** (or click a row, or use *Demo alerts*).\n"
+                "2. The copilot builds the **brief** by itself in about 20 s: it calls the systems, scores risk, cites policy and precedent, and drafts approve / decline / escalate.\n"
+                "3. Read it, then **sign off** with Approve / Decline / Escalate. Nothing is final until you do, and no money moves.\n"
                 "4. Don't sign off? After 60 s the alert goes to the senior queue (see **Human review**).\n"
                 "5. Try **Reliability** to break a model or tool and watch the fallback, or roll v2 back to v1.")
 st.subheader("KPIs (real models, 45 labelled synthetic alerts)")
