@@ -7,6 +7,38 @@ Case Study 2 (upGrad / PwC, AI Engineer track). A tool-calling agent investigate
 - Out of scope (by design): freezing cards, moving money, contacting customers.
 - Models: free open-weights models via OpenRouter (no paid cloud, no Ollama). Low tier `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, high tier `nvidia/nemotron-3-ultra-550b-a55b:free`. Other free models returned 404/429 on this account. Licences: see each model's OpenRouter card (not verified here).
 
+## Quick start: run it and see how it works
+**Models in use (OpenRouter free tier, no Ollama, no paid cloud):** low tier `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (routine alerts), high tier `nvidia/nemotron-3-ultra-550b-a55b:free` (high-risk merchant, velocity spike, or amount >= 250). Each fails over to the other, then to the deterministic rules fallback. The key goes in `.env` as `OPENROUTER_API_KEY=` (see `.env.example`; `.env` is gitignored).
+
+**Start the UI**
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env            # add your OpenRouter key
+.venv/bin/streamlit run app.py  # open http://localhost:8501
+```
+There is no separate backend: the agent runs inside the Streamlit process. It is **not a chatbot**; it is an alert workbench.
+
+**Trigger the flow from the UI**
+1. Sidebar -> **Investigate**.
+2. In the **Alert inbox**, click **Take next new alert**, or click any row, or open *Demo alerts* (for example "Clear fraud", A020).
+3. The copilot builds the brief on its own (about 20 s): router picks a model, the agent calls the four systems through the gateway, the rule engine scores risk, RAG cites policy and precedent, guardrails check the draft.
+4. Read the **recommendation** (approve / decline / escalate), then sign off with **Approve / Decline / Escalate**. Nothing is final until you do.
+
+**What to look at to confirm it works**
+| You should see | Where | What it proves |
+|---|---|---|
+| Step timeline: intake, router, model call, 5 tool calls, brief ready | Investigate, "Ran N steps" | Real tool calls through the gateway |
+| Badges: version, `agent` vs `fallback`, tier, confidence, rule score, model name | Investigate | Versioning, router, fallback |
+| A020 = DECLINE on nemotron-ultra, A001 = APPROVE on nemotron-nano | Investigate | Model-router policy across two models |
+| Unsigned alert moves to `escalate_senior` after 60 s | Human review | Human-in-the-loop timeout; never auto approve/decline |
+| A030: v2 DECLINE -> rollback -> v1 ESCALATE | Reliability, Live rollback demo | Two real versions and live rollback |
+| "All models down" or a tool timeout, then re-run: badge `fallback`, reason shown | Reliability, then Investigate | Live fallback |
+| KPI table, confusion matrix, threshold sweep | Evaluation | Real numbers per version |
+| 22/22 red-team checks | Test execution | All 5 attack classes |
+| Event counts, alert banners, router split | Observability | Audit trail and monitoring |
+
+Prefer the terminal? `python3 investigate.py A020 v2 --signoff decline` runs the same flow for one alert, and `python3 demo.py all` runs the four graded scenes. More detail is in the sections below.
+
 ## What has been built (status: complete, all graded items working)
 | Area | Delivered |
 |---|---|
