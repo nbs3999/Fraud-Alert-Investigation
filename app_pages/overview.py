@@ -5,6 +5,15 @@ R, real = shared.results()
 st.title("Fraud-Alert Investigation Copilot")
 st.caption("A tool-calling agent builds an investigation brief and drafts approve / decline / escalate. A human analyst must sign off. "
            "Missing evidence can never lead to approve, and hard rules override the model.")
+with st.container(border=True):
+    st.markdown("### Start here: this is not a chatbot")
+    st.markdown("It is an **alert-investigation workbench**. In real life a fraud system flags a transaction and an analyst opens it here. "
+                "Here the 45 flagged alerts are synthetic and already queued.\n\n"
+                "1. Open **Investigate** and click a sample alert (or pick one and press **Investigate**). The agent runs by itself for about 20 s.\n"
+                "2. Read the **recommendation** (approve / decline / escalate), the evidence, and the timeline of what it did.\n"
+                "3. Press **Approve / Decline / Escalate** to sign off. Nothing is final until you do, and no money moves.\n"
+                "4. Don't sign off? After 60 s the alert goes to the senior queue (see **Human review**).\n"
+                "5. Try **Reliability** to break a model or tool and watch the fallback, or roll v2 back to v1.")
 st.subheader("KPIs (real models, 45 labelled synthetic alerts)")
 if not real: st.info("No real-model eval yet. Run `python3 eval/run_eval.py v1 v2`.")
 for tag, r in real.items():
