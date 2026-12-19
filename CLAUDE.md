@@ -8,7 +8,7 @@ Repo: https://github.com/nbs3999/Fraud-Alert-Investigation.git (commit and push 
 | Topic | Decision |
 |---|---|
 | Use case | Tool-calling agent that assembles an investigation brief, drafts a recommendation (approve / decline / escalate), and requires **mandatory human analyst sign-off**. The copilot never finalizes anything. |
-| LLM access | **Open-source first, no cloud subscription.** Model A: local open-weights model via **Ollama**. Model B: an open-weights model on **OpenRouter** (prefer `:free` variants, e.g. Llama / Qwen / Mistral / DeepSeek family, verified at build time). Both speak the OpenAI-compatible API, so one client class covers both. See section 12. |
+| LLM access | **OpenRouter only, free open-weights models (no Ollama, per user).** Router: low tier `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, high tier `nvidia/nemotron-3-ultra-550b-a55b:free`. Most other `:free` models returned 404 (account data-policy) or 429, so these two were the ones that worked. Key lives in gitignored `.env`. |
 | Stack | Python 3.11+, Streamlit UI, SQLite/JSON synthetic systems, local vector store for RAG. |
 | Tool/RAG split | **Tools-first.** Transactions, device and merchant data come from live tool calls. RAG is used only for fraud-policy text and prior-case precedent, in two separate indexes. |
 | Data | 100% synthetic. No real transaction or customer data anywhere in the repo. |
@@ -337,6 +337,8 @@ Log every tool call during eval and red-team runs. They are evidence for both.
 4. Team: how many learners, so each can submit their own repo copy?
 
 ## 12. Open-source-only stack (no paid cloud)
+
+> **Status update:** Ollama was dropped (user decision). The disk was too full for Chroma, sentence-transformers and Streamlit, so the build uses stdlib only: pure-Python BM25 retrieval (two separate indexes), dict-based device graph, SQLite, JSON configs. The Streamlit UI is deferred until disk space allows. Table below is the original target stack.
 
 Every component below is free and open source and runs on the laptop. The only network dependency is the optional OpenRouter free tier.
 

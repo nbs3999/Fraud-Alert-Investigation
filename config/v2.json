@@ -1,0 +1,5 @@
+{"name": "v2", "description": "Adds get_velocity_features (velocity + shared-device graph signal), narrower escalate band, lower confidence threshold.",
+ "tools": ["get_transactions", "get_device_fingerprint", "get_merchant_risk", "get_prior_case_notes", "get_velocity_features"],
+ "approve_score": 25, "decline_score": 55, "confidence_threshold": 0.60, "max_steps": 6,
+ "temperature_plan": 0.2, "temperature_write": 0.1, "tool_timeout_s": 5.0, "tool_retries": 1,
+ "rag": {"policy_k": 2, "policy_min_score": 1.5, "precedent_k": 1, "precedent_min_score": 2.0}}

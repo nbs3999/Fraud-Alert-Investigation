@@ -4,4 +4,7 @@ __pycache__/
 *.pyc
 .chroma/
 *.sqlite
+*.db
+data/runtime/
+data/cache/
 .DS_Store

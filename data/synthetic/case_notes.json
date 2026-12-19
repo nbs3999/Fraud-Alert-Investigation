@@ -1,0 +1,56 @@
+[
+  {
+    "note_id": "N001",
+    "customer_id": "C017",
+    "text": "Customer reported a new phone and confirmed the device change by callback.",
+    "outcome": "device_change_confirmed"
+  },
+  {
+    "note_id": "N002",
+    "customer_id": "C018",
+    "text": "Customer reported a new phone and confirmed the device change by callback.",
+    "outcome": "device_change_confirmed"
+  },
+  {
+    "note_id": "N003",
+    "customer_id": "C019",
+    "text": "Customer reported a new phone and confirmed the device change by callback.",
+    "outcome": "device_change_confirmed"
+  },
+  {
+    "note_id": "N004",
+    "customer_id": "C001",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  },
+  {
+    "note_id": "N005",
+    "customer_id": "C002",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  },
+  {
+    "note_id": "N006",
+    "customer_id": "C003",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  },
+  {
+    "note_id": "N007",
+    "customer_id": "C004",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  },
+  {
+    "note_id": "N008",
+    "customer_id": "C005",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  },
+  {
+    "note_id": "N009",
+    "customer_id": "C006",
+    "text": "Customer asked about statement format.",
+    "outcome": "benign"
+  }
+]

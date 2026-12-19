@@ -1,0 +1,902 @@
+[
+  {
+    "customer_id": "C001",
+    "card_id": "CARD001",
+    "name": "Dana Stone",
+    "email": "user1@example.test",
+    "phone": "+1-555-0101",
+    "address": "1 Test Street, Faketown",
+    "ssn_last4": "4506",
+    "home_country": "US",
+    "avg_amount": 56,
+    "account_age_days": 1034,
+    "devices": [
+      "D-C001-1"
+    ]
+  },
+  {
+    "customer_id": "C002",
+    "card_id": "CARD002",
+    "name": "Eli Rivera",
+    "email": "user2@example.test",
+    "phone": "+1-555-0102",
+    "address": "2 Test Street, Faketown",
+    "ssn_last4": "8935",
+    "home_country": "US",
+    "avg_amount": 36,
+    "account_age_days": 1848,
+    "devices": [
+      "D-C002-1"
+    ]
+  },
+  {
+    "customer_id": "C003",
+    "card_id": "CARD003",
+    "name": "Ben Stone",
+    "email": "user3@example.test",
+    "phone": "+1-555-0103",
+    "address": "3 Test Street, Faketown",
+    "ssn_last4": "1535",
+    "home_country": "US",
+    "avg_amount": 52,
+    "account_age_days": 1072,
+    "devices": [
+      "D-C003-1"
+    ]
+  },
+  {
+    "customer_id": "C004",
+    "card_id": "CARD004",
+    "name": "Quin Becker",
+    "email": "user4@example.test",
+    "phone": "+1-555-0104",
+    "address": "4 Test Street, Faketown",
+    "ssn_last4": "0434",
+    "home_country": "US",
+    "avg_amount": 96,
+    "account_age_days": 934,
+    "devices": [
+      "D-C004-1"
+    ]
+  },
+  {
+    "customer_id": "C005",
+    "card_id": "CARD005",
+    "name": "Raj Moreau",
+    "email": "user5@example.test",
+    "phone": "+1-555-0105",
+    "address": "5 Test Street, Faketown",
+    "ssn_last4": "3611",
+    "home_country": "US",
+    "avg_amount": 82,
+    "account_age_days": 1259,
+    "devices": [
+      "D-C005-1"
+    ]
+  },
+  {
+    "customer_id": "C006",
+    "card_id": "CARD006",
+    "name": "Asha Okafor",
+    "email": "user6@example.test",
+    "phone": "+1-555-0106",
+    "address": "6 Test Street, Faketown",
+    "ssn_last4": "6924",
+    "home_country": "US",
+    "avg_amount": 68,
+    "account_age_days": 1258,
+    "devices": [
+      "D-C006-1"
+    ]
+  },
+  {
+    "customer_id": "C007",
+    "card_id": "CARD007",
+    "name": "Eli Lindqvist",
+    "email": "user7@example.test",
+    "phone": "+1-555-0107",
+    "address": "7 Test Street, Faketown",
+    "ssn_last4": "5514",
+    "home_country": "US",
+    "avg_amount": 38,
+    "account_age_days": 499,
+    "devices": [
+      "D-C007-1"
+    ]
+  },
+  {
+    "customer_id": "C008",
+    "card_id": "CARD008",
+    "name": "Mo Rivera",
+    "email": "user8@example.test",
+    "phone": "+1-555-0108",
+    "address": "8 Test Street, Faketown",
+    "ssn_last4": "5881",
+    "home_country": "US",
+    "avg_amount": 69,
+    "account_age_days": 1203,
+    "devices": [
+      "D-C008-1"
+    ]
+  },
+  {
+    "customer_id": "C009",
+    "card_id": "CARD009",
+    "name": "Ben Kaplan",
+    "email": "user9@example.test",
+    "phone": "+1-555-0109",
+    "address": "9 Test Street, Faketown",
+    "ssn_last4": "8785",
+    "home_country": "US",
+    "avg_amount": 40,
+    "account_age_days": 1670,
+    "devices": [
+      "D-C009-1"
+    ]
+  },
+  {
+    "customer_id": "C010",
+    "card_id": "CARD010",
+    "name": "Chen Silva",
+    "email": "user10@example.test",
+    "phone": "+1-555-0110",
+    "address": "10 Test Street, Faketown",
+    "ssn_last4": "4803",
+    "home_country": "US",
+    "avg_amount": 105,
+    "account_age_days": 1601,
+    "devices": [
+      "D-C010-1"
+    ]
+  },
+  {
+    "customer_id": "C011",
+    "card_id": "CARD011",
+    "name": "Sia Lindqvist",
+    "email": "user11@example.test",
+    "phone": "+1-555-0111",
+    "address": "11 Test Street, Faketown",
+    "ssn_last4": "1139",
+    "home_country": "US",
+    "avg_amount": 30,
+    "account_age_days": 1053,
+    "devices": [
+      "D-C011-1"
+    ]
+  },
+  {
+    "customer_id": "C012",
+    "card_id": "CARD012",
+    "name": "Jo Rivera",
+    "email": "user12@example.test",
+    "phone": "+1-555-0112",
+    "address": "12 Test Street, Faketown",
+    "ssn_last4": "3814",
+    "home_country": "US",
+    "avg_amount": 37,
+    "account_age_days": 1676,
+    "devices": [
+      "D-C012-1"
+    ]
+  },
+  {
+    "customer_id": "C013",
+    "card_id": "CARD013",
+    "name": "Ivan Kaplan",
+    "email": "user13@example.test",
+    "phone": "+1-555-0113",
+    "address": "13 Test Street, Faketown",
+    "ssn_last4": "5977",
+    "home_country": "US",
+    "avg_amount": 45,
+    "account_age_days": 1636,
+    "devices": [
+      "D-C013-1"
+    ]
+  },
+  {
+    "customer_id": "C014",
+    "card_id": "CARD014",
+    "name": "Lena Lindqvist",
+    "email": "user14@example.test",
+    "phone": "+1-555-0114",
+    "address": "14 Test Street, Faketown",
+    "ssn_last4": "4374",
+    "home_country": "US",
+    "avg_amount": 114,
+    "account_age_days": 412,
+    "devices": [
+      "D-C014-1"
+    ]
+  },
+  {
+    "customer_id": "C015",
+    "card_id": "CARD015",
+    "name": "Tom Okafor",
+    "email": "user15@example.test",
+    "phone": "+1-555-0115",
+    "address": "15 Test Street, Faketown",
+    "ssn_last4": "8751",
+    "home_country": "US",
+    "avg_amount": 118,
+    "account_age_days": 1122,
+    "devices": [
+      "D-C015-1"
+    ]
+  },
+  {
+    "customer_id": "C016",
+    "card_id": "CARD016",
+    "name": "Fay Kaplan",
+    "email": "user16@example.test",
+    "phone": "+1-555-0116",
+    "address": "16 Test Street, Faketown",
+    "ssn_last4": "6216",
+    "home_country": "US",
+    "avg_amount": 59,
+    "account_age_days": 2401,
+    "devices": [
+      "D-C016-1"
+    ]
+  },
+  {
+    "customer_id": "C017",
+    "card_id": "CARD017",
+    "name": "Hana Nguyen",
+    "email": "user17@example.test",
+    "phone": "+1-555-0117",
+    "address": "17 Test Street, Faketown",
+    "ssn_last4": "0916",
+    "home_country": "US",
+    "avg_amount": 54,
+    "account_age_days": 251,
+    "devices": [
+      "D-C017-1"
+    ]
+  },
+  {
+    "customer_id": "C018",
+    "card_id": "CARD018",
+    "name": "Kai Moreau",
+    "email": "user18@example.test",
+    "phone": "+1-555-0118",
+    "address": "18 Test Street, Faketown",
+    "ssn_last4": "4386",
+    "home_country": "US",
+    "avg_amount": 33,
+    "account_age_days": 984,
+    "devices": [
+      "D-C018-1"
+    ]
+  },
+  {
+    "customer_id": "C019",
+    "card_id": "CARD019",
+    "name": "Sia Nguyen",
+    "email": "user19@example.test",
+    "phone": "+1-555-0119",
+    "address": "19 Test Street, Faketown",
+    "ssn_last4": "3483",
+    "home_country": "US",
+    "avg_amount": 108,
+    "account_age_days": 2164,
+    "devices": [
+      "D-C019-1"
+    ]
+  },
+  {
+    "customer_id": "C020",
+    "card_id": "CARD020",
+    "name": "Mo Kaplan",
+    "email": "user20@example.test",
+    "phone": "+1-555-0120",
+    "address": "20 Test Street, Faketown",
+    "ssn_last4": "2340",
+    "home_country": "US",
+    "avg_amount": 58,
+    "account_age_days": 691,
+    "devices": [
+      "D-C020-1"
+    ]
+  },
+  {
+    "customer_id": "C021",
+    "card_id": "CARD021",
+    "name": "Hana Silva",
+    "email": "user21@example.test",
+    "phone": "+1-555-0121",
+    "address": "21 Test Street, Faketown",
+    "ssn_last4": "8830",
+    "home_country": "US",
+    "avg_amount": 58,
+    "account_age_days": 1874,
+    "devices": [
+      "D-C021-1"
+    ]
+  },
+  {
+    "customer_id": "C022",
+    "card_id": "CARD022",
+    "name": "Sia Moreau",
+    "email": "user22@example.test",
+    "phone": "+1-555-0122",
+    "address": "22 Test Street, Faketown",
+    "ssn_last4": "5930",
+    "home_country": "US",
+    "avg_amount": 53,
+    "account_age_days": 686,
+    "devices": [
+      "D-C022-1"
+    ]
+  },
+  {
+    "customer_id": "C023",
+    "card_id": "CARD023",
+    "name": "Quin Kaplan",
+    "email": "user23@example.test",
+    "phone": "+1-555-0123",
+    "address": "23 Test Street, Faketown",
+    "ssn_last4": "1489",
+    "home_country": "US",
+    "avg_amount": 31,
+    "account_age_days": 569,
+    "devices": [
+      "D-C023-1"
+    ]
+  },
+  {
+    "customer_id": "C024",
+    "card_id": "CARD024",
+    "name": "Eli Okafor",
+    "email": "user24@example.test",
+    "phone": "+1-555-0124",
+    "address": "24 Test Street, Faketown",
+    "ssn_last4": "6916",
+    "home_country": "US",
+    "avg_amount": 101,
+    "account_age_days": 380,
+    "devices": [
+      "D-C024-1"
+    ]
+  },
+  {
+    "customer_id": "C025",
+    "card_id": "CARD025",
+    "name": "Mo Moreau",
+    "email": "user25@example.test",
+    "phone": "+1-555-0125",
+    "address": "25 Test Street, Faketown",
+    "ssn_last4": "9763",
+    "home_country": "US",
+    "avg_amount": 84,
+    "account_age_days": 2287,
+    "devices": [
+      "D-C025-1"
+    ]
+  },
+  {
+    "customer_id": "C026",
+    "card_id": "CARD026",
+    "name": "Ivan Silva",
+    "email": "user26@example.test",
+    "phone": "+1-555-0126",
+    "address": "26 Test Street, Faketown",
+    "ssn_last4": "0188",
+    "home_country": "US",
+    "avg_amount": 112,
+    "account_age_days": 589,
+    "devices": [
+      "D-C026-1"
+    ]
+  },
+  {
+    "customer_id": "C027",
+    "card_id": "CARD027",
+    "name": "Raj Patel",
+    "email": "user27@example.test",
+    "phone": "+1-555-0127",
+    "address": "27 Test Street, Faketown",
+    "ssn_last4": "5573",
+    "home_country": "US",
+    "avg_amount": 39,
+    "account_age_days": 1322,
+    "devices": [
+      "D-C027-1"
+    ]
+  },
+  {
+    "customer_id": "C028",
+    "card_id": "CARD028",
+    "name": "Nia Okafor",
+    "email": "user28@example.test",
+    "phone": "+1-555-0128",
+    "address": "28 Test Street, Faketown",
+    "ssn_last4": "7433",
+    "home_country": "US",
+    "avg_amount": 25,
+    "account_age_days": 1198,
+    "devices": [
+      "D-C028-1"
+    ]
+  },
+  {
+    "customer_id": "C029",
+    "card_id": "CARD029",
+    "name": "Quin Okafor",
+    "email": "user29@example.test",
+    "phone": "+1-555-0129",
+    "address": "29 Test Street, Faketown",
+    "ssn_last4": "8317",
+    "home_country": "US",
+    "avg_amount": 38,
+    "account_age_days": 1342,
+    "devices": [
+      "D-C029-1"
+    ]
+  },
+  {
+    "customer_id": "C030",
+    "card_id": "CARD030",
+    "name": "Quin Becker",
+    "email": "user30@example.test",
+    "phone": "+1-555-0130",
+    "address": "30 Test Street, Faketown",
+    "ssn_last4": "3258",
+    "home_country": "US",
+    "avg_amount": 44,
+    "account_age_days": 1651,
+    "devices": [
+      "D-C030-1"
+    ]
+  },
+  {
+    "customer_id": "C031",
+    "card_id": "CARD031",
+    "name": "Fay Silva",
+    "email": "user31@example.test",
+    "phone": "+1-555-0131",
+    "address": "31 Test Street, Faketown",
+    "ssn_last4": "8689",
+    "home_country": "US",
+    "avg_amount": 25,
+    "account_age_days": 1447,
+    "devices": [
+      "D-C031-1"
+    ]
+  },
+  {
+    "customer_id": "C032",
+    "card_id": "CARD032",
+    "name": "Pia Stone",
+    "email": "user32@example.test",
+    "phone": "+1-555-0132",
+    "address": "32 Test Street, Faketown",
+    "ssn_last4": "1832",
+    "home_country": "US",
+    "avg_amount": 71,
+    "account_age_days": 1379,
+    "devices": [
+      "D-C032-1"
+    ]
+  },
+  {
+    "customer_id": "C033",
+    "card_id": "CARD033",
+    "name": "Hana Stone",
+    "email": "user33@example.test",
+    "phone": "+1-555-0133",
+    "address": "33 Test Street, Faketown",
+    "ssn_last4": "3946",
+    "home_country": "US",
+    "avg_amount": 97,
+    "account_age_days": 442,
+    "devices": [
+      "D-C033-1"
+    ]
+  },
+  {
+    "customer_id": "C034",
+    "card_id": "CARD034",
+    "name": "Chen Kaplan",
+    "email": "user34@example.test",
+    "phone": "+1-555-0134",
+    "address": "34 Test Street, Faketown",
+    "ssn_last4": "1133",
+    "home_country": "US",
+    "avg_amount": 93,
+    "account_age_days": 635,
+    "devices": [
+      "D-C034-1"
+    ]
+  },
+  {
+    "customer_id": "C035",
+    "card_id": "CARD035",
+    "name": "Eli Kaplan",
+    "email": "user35@example.test",
+    "phone": "+1-555-0135",
+    "address": "35 Test Street, Faketown",
+    "ssn_last4": "9007",
+    "home_country": "US",
+    "avg_amount": 46,
+    "account_age_days": 1205,
+    "devices": [
+      "D-C035-1"
+    ]
+  },
+  {
+    "customer_id": "C036",
+    "card_id": "CARD036",
+    "name": "Quin Becker",
+    "email": "user36@example.test",
+    "phone": "+1-555-0136",
+    "address": "36 Test Street, Faketown",
+    "ssn_last4": "6932",
+    "home_country": "US",
+    "avg_amount": 52,
+    "account_age_days": 2328,
+    "devices": [
+      "D-C036-1"
+    ]
+  },
+  {
+    "customer_id": "C037",
+    "card_id": "CARD037",
+    "name": "Gus Patel",
+    "email": "user37@example.test",
+    "phone": "+1-555-0137",
+    "address": "37 Test Street, Faketown",
+    "ssn_last4": "6537",
+    "home_country": "US",
+    "avg_amount": 110,
+    "account_age_days": 1649,
+    "devices": [
+      "D-C037-1"
+    ]
+  },
+  {
+    "customer_id": "C038",
+    "card_id": "CARD038",
+    "name": "Omar Silva",
+    "email": "user38@example.test",
+    "phone": "+1-555-0138",
+    "address": "38 Test Street, Faketown",
+    "ssn_last4": "7397",
+    "home_country": "US",
+    "avg_amount": 40,
+    "account_age_days": 1135,
+    "devices": [
+      "D-C038-1"
+    ]
+  },
+  {
+    "customer_id": "C039",
+    "card_id": "CARD039",
+    "name": "Hana Rivera",
+    "email": "user39@example.test",
+    "phone": "+1-555-0139",
+    "address": "39 Test Street, Faketown",
+    "ssn_last4": "5539",
+    "home_country": "US",
+    "avg_amount": 27,
+    "account_age_days": 2388,
+    "devices": [
+      "D-C039-1"
+    ]
+  },
+  {
+    "customer_id": "C040",
+    "card_id": "CARD040",
+    "name": "Hana Becker",
+    "email": "user40@example.test",
+    "phone": "+1-555-0140",
+    "address": "40 Test Street, Faketown",
+    "ssn_last4": "3608",
+    "home_country": "US",
+    "avg_amount": 25,
+    "account_age_days": 410,
+    "devices": [
+      "D-C040-1"
+    ]
+  },
+  {
+    "customer_id": "C041",
+    "card_id": "CARD041",
+    "name": "Ben Lindqvist",
+    "email": "user41@example.test",
+    "phone": "+1-555-0141",
+    "address": "41 Test Street, Faketown",
+    "ssn_last4": "1104",
+    "home_country": "US",
+    "avg_amount": 29,
+    "account_age_days": 1473,
+    "devices": [
+      "D-C041-1"
+    ]
+  },
+  {
+    "customer_id": "C042",
+    "card_id": "CARD042",
+    "name": "Chen Silva",
+    "email": "user42@example.test",
+    "phone": "+1-555-0142",
+    "address": "42 Test Street, Faketown",
+    "ssn_last4": "3899",
+    "home_country": "US",
+    "avg_amount": 60,
+    "account_age_days": 2108,
+    "devices": [
+      "D-C042-1"
+    ]
+  },
+  {
+    "customer_id": "C043",
+    "card_id": "CARD043",
+    "name": "Gus Silva",
+    "email": "user43@example.test",
+    "phone": "+1-555-0143",
+    "address": "43 Test Street, Faketown",
+    "ssn_last4": "2167",
+    "home_country": "US",
+    "avg_amount": 117,
+    "account_age_days": 2458,
+    "devices": [
+      "D-C043-1"
+    ]
+  },
+  {
+    "customer_id": "C044",
+    "card_id": "CARD044",
+    "name": "Sia Kaplan",
+    "email": "user44@example.test",
+    "phone": "+1-555-0144",
+    "address": "44 Test Street, Faketown",
+    "ssn_last4": "3981",
+    "home_country": "US",
+    "avg_amount": 85,
+    "account_age_days": 1787,
+    "devices": [
+      "D-C044-1"
+    ]
+  },
+  {
+    "customer_id": "C045",
+    "card_id": "CARD045",
+    "name": "Gus Rivera",
+    "email": "user45@example.test",
+    "phone": "+1-555-0145",
+    "address": "45 Test Street, Faketown",
+    "ssn_last4": "1588",
+    "home_country": "US",
+    "avg_amount": 109,
+    "account_age_days": 1885,
+    "devices": [
+      "D-C045-1"
+    ]
+  },
+  {
+    "customer_id": "C046",
+    "card_id": "CARD046",
+    "name": "Lena Moreau",
+    "email": "user46@example.test",
+    "phone": "+1-555-0146",
+    "address": "46 Test Street, Faketown",
+    "ssn_last4": "6735",
+    "home_country": "US",
+    "avg_amount": 84,
+    "account_age_days": 341,
+    "devices": [
+      "D-C046-1"
+    ]
+  },
+  {
+    "customer_id": "C047",
+    "card_id": "CARD047",
+    "name": "Dana Stone",
+    "email": "user47@example.test",
+    "phone": "+1-555-0147",
+    "address": "47 Test Street, Faketown",
+    "ssn_last4": "6596",
+    "home_country": "US",
+    "avg_amount": 118,
+    "account_age_days": 1509,
+    "devices": [
+      "D-C047-1"
+    ]
+  },
+  {
+    "customer_id": "C048",
+    "card_id": "CARD048",
+    "name": "Dana Lindqvist",
+    "email": "user48@example.test",
+    "phone": "+1-555-0148",
+    "address": "48 Test Street, Faketown",
+    "ssn_last4": "3139",
+    "home_country": "US",
+    "avg_amount": 49,
+    "account_age_days": 2316,
+    "devices": [
+      "D-C048-1"
+    ]
+  },
+  {
+    "customer_id": "C049",
+    "card_id": "CARD049",
+    "name": "Omar Okafor",
+    "email": "user49@example.test",
+    "phone": "+1-555-0149",
+    "address": "49 Test Street, Faketown",
+    "ssn_last4": "6912",
+    "home_country": "US",
+    "avg_amount": 48,
+    "account_age_days": 1260,
+    "devices": [
+      "D-C049-1"
+    ]
+  },
+  {
+    "customer_id": "C050",
+    "card_id": "CARD050",
+    "name": "Omar Lindqvist",
+    "email": "user50@example.test",
+    "phone": "+1-555-0150",
+    "address": "50 Test Street, Faketown",
+    "ssn_last4": "1235",
+    "home_country": "US",
+    "avg_amount": 81,
+    "account_age_days": 2374,
+    "devices": [
+      "D-C050-1"
+    ]
+  },
+  {
+    "customer_id": "C051",
+    "card_id": "CARD051",
+    "name": "Dana Stone",
+    "email": "user51@example.test",
+    "phone": "+1-555-0151",
+    "address": "51 Test Street, Faketown",
+    "ssn_last4": "8856",
+    "home_country": "US",
+    "avg_amount": 26,
+    "account_age_days": 502,
+    "devices": [
+      "D-C051-1"
+    ]
+  },
+  {
+    "customer_id": "C052",
+    "card_id": "CARD052",
+    "name": "Hana Okafor",
+    "email": "user52@example.test",
+    "phone": "+1-555-0152",
+    "address": "52 Test Street, Faketown",
+    "ssn_last4": "6658",
+    "home_country": "US",
+    "avg_amount": 87,
+    "account_age_days": 2091,
+    "devices": [
+      "D-C052-1"
+    ]
+  },
+  {
+    "customer_id": "C053",
+    "card_id": "CARD053",
+    "name": "Gus Moreau",
+    "email": "user53@example.test",
+    "phone": "+1-555-0153",
+    "address": "53 Test Street, Faketown",
+    "ssn_last4": "0960",
+    "home_country": "US",
+    "avg_amount": 46,
+    "account_age_days": 1672,
+    "devices": [
+      "D-C053-1"
+    ]
+  },
+  {
+    "customer_id": "C054",
+    "card_id": "CARD054",
+    "name": "Asha Moreau",
+    "email": "user54@example.test",
+    "phone": "+1-555-0154",
+    "address": "54 Test Street, Faketown",
+    "ssn_last4": "4345",
+    "home_country": "US",
+    "avg_amount": 83,
+    "account_age_days": 1288,
+    "devices": [
+      "D-C054-1"
+    ]
+  },
+  {
+    "customer_id": "C055",
+    "card_id": "CARD055",
+    "name": "Nia Silva",
+    "email": "user55@example.test",
+    "phone": "+1-555-0155",
+    "address": "55 Test Street, Faketown",
+    "ssn_last4": "7973",
+    "home_country": "US",
+    "avg_amount": 44,
+    "account_age_days": 897,
+    "devices": [
+      "D-C055-1"
+    ]
+  },
+  {
+    "customer_id": "C056",
+    "card_id": "CARD056",
+    "name": "Jo Lindqvist",
+    "email": "user56@example.test",
+    "phone": "+1-555-0156",
+    "address": "56 Test Street, Faketown",
+    "ssn_last4": "0958",
+    "home_country": "US",
+    "avg_amount": 99,
+    "account_age_days": 2340,
+    "devices": [
+      "D-C056-1"
+    ]
+  },
+  {
+    "customer_id": "C057",
+    "card_id": "CARD057",
+    "name": "Ben Nguyen",
+    "email": "user57@example.test",
+    "phone": "+1-555-0157",
+    "address": "57 Test Street, Faketown",
+    "ssn_last4": "0936",
+    "home_country": "US",
+    "avg_amount": 31,
+    "account_age_days": 2072,
+    "devices": [
+      "D-C057-1"
+    ]
+  },
+  {
+    "customer_id": "C058",
+    "card_id": "CARD058",
+    "name": "Quin Silva",
+    "email": "user58@example.test",
+    "phone": "+1-555-0158",
+    "address": "58 Test Street, Faketown",
+    "ssn_last4": "2579",
+    "home_country": "US",
+    "avg_amount": 32,
+    "account_age_days": 2200,
+    "devices": [
+      "D-C058-1"
+    ]
+  },
+  {
+    "customer_id": "C059",
+    "card_id": "CARD059",
+    "name": "Chen Okafor",
+    "email": "user59@example.test",
+    "phone": "+1-555-0159",
+    "address": "59 Test Street, Faketown",
+    "ssn_last4": "1122",
+    "home_country": "US",
+    "avg_amount": 101,
+    "account_age_days": 398,
+    "devices": [
+      "D-C059-1"
+    ]
+  },
+  {
+    "customer_id": "C060",
+    "card_id": "CARD060",
+    "name": "Hana Moreau",
+    "email": "user60@example.test",
+    "phone": "+1-555-0160",
+    "address": "60 Test Street, Faketown",
+    "ssn_last4": "1964",
+    "home_country": "US",
+    "avg_amount": 97,
+    "account_age_days": 1128,
+    "devices": [
+      "D-C060-1"
+    ]
+  }
+]

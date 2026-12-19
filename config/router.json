@@ -1,0 +1,3 @@
+{"policy": "risk-tier routing: HIGH if trigger_reason in high_triggers OR amount >= high_amount; else LOW. LOW -> small fast model, HIGH -> large model. Each tier fails over to the other model, then to rules fallback.",
+ "low_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "high_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "high_amount": 250, "high_triggers": ["high_risk_merchant", "velocity_spike"]}

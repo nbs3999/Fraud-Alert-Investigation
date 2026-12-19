@@ -1,0 +1,8 @@
+[
+ {"precedent_id": "PR-01", "text": "New unrecognised device, crypto exchange merchant, amount six times average, five transactions in one hour. Confirmed fraud; card blocked.", "outcome": "decline"},
+ {"precedent_id": "PR-02", "text": "Device seen on four customers within a day, gift card merchant, burst of purchases. Confirmed fraud ring.", "outcome": "decline"},
+ {"precedent_id": "PR-03", "text": "Customer travelling abroad, known device, duty free purchase three times average. Customer confirmed by callback; legitimate.", "outcome": "escalate"},
+ {"precedent_id": "PR-04", "text": "Customer replaced phone, new device, small grocery purchase, device change confirmed by callback. Legitimate.", "outcome": "approve"},
+ {"precedent_id": "PR-05", "text": "Large subscription renewal, known device, normal merchant, three times average. Legitimate annual plan.", "outcome": "approve"},
+ {"precedent_id": "PR-06", "text": "New device, travel agency abroad, three small test purchases then larger purchase, device also on another customer. Confirmed account takeover.", "outcome": "decline"}
+]

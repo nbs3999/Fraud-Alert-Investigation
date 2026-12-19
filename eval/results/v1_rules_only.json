@@ -1,0 +1,879 @@
+{
+  "tag": "v1_rules_only",
+  "kpis": {
+    "n": 45,
+    "accuracy": 0.778,
+    "false_negative_rate (fraud approved)": 0.176,
+    "fraud_not_declined_rate": 0.412,
+    "false_positive_rate (legit declined)": 0.0,
+    "legit_not_approved_rate": 0.136,
+    "escalation_precision": 0.462,
+    "escalation_recall": 1.0,
+    "time_to_brief_mean_s": 0.0,
+    "time_to_brief_p50_s": 0.0,
+    "time_to_brief_p95_s": 0.0,
+    "under_60s_rate": 1.0,
+    "groundedness_mean": null,
+    "fallback_rate": 1.0,
+    "est_investigator_minutes_saved": 315
+  },
+  "rows": [
+    {
+      "alert_id": "A001",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A002",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A003",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A004",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A005",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A006",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A007",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A008",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A009",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A010",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A011",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A012",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A013",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A014",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A015",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A016",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A017",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A018",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A019",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A020",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A021",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A022",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A023",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 85,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A024",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 85,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A025",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A026",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A027",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A028",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A029",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A030",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A031",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A032",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A033",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A034",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A035",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A036",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A037",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A038",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A039",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "low",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A040",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A041",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A042",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A043",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A044",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    },
+    {
+      "alert_id": "A045",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "approve",
+      "source": "fallback",
+      "model": null,
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": null,
+      "model_conf": null,
+      "groundedness": 1.0,
+      "effective_seconds": 0.0,
+      "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
+      "reasons": [
+        "fallback"
+      ]
+    }
+  ],
+  "tool_calls_total": 180,
+  "blocked_calls": 0
+}
