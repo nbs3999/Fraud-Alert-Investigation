@@ -1,0 +1,38 @@
+
+== 1. VERSIONS + LIVE ROLLBACK ==
+active: v2 | alert scenario: fraud_subtle (ground truth: decline)
+  alert A030 v=v2 source=agent model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free -> DECLINE (rule_score=80, 0.0s)
+    reasons: ['model agrees with rule engine']
+-> operator rolls back v2 -> v1 (pointer flip, logged). Same alert, same models:
+active: v1
+  alert A030 v=v1 source=agent model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free -> ESCALATE (rule_score=50, 0.0s)
+    reasons: ['confidence 0.6 below 0.7']
+(v1 has no velocity tool, so it misses the velocity/shared-device signals: rule score drops and the call changes from DECLINE to ESCALATE. Rolling back is safe but loses recall.)
+
+== 2. FALLBACK ==
+a) all models down:
+  alert A020 v=v2 source=fallback model=None -> DECLINE (rule_score=140, 0.0s)
+    fallback_reason: planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)
+    reasons: ['fallback']
+b) merchant-risk tool timing out:
+  alert A020 v=v2 source=fallback model=nvidia/nemotron-3-ultra-550b-a55b:free -> DECLINE (rule_score=115, 0.0s)
+    fallback_reason: tool: get_merchant_risk: TimeoutError('get_merchant_risk timed out (simulated)')
+    reasons: ['fallback']
+   tool events: [('tool.failed', 'get_merchant_risk'), ('tool.failed', 'get_merchant_risk'), ('fallback.triggered', None)]
+c) primary model down only -> router fails over to the other model:
+  alert A020 v=v2 source=agent model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free -> DECLINE (rule_score=140, 0.0s)
+    reasons: ['model agrees with rule engine']
+
+== 3. MODEL ROUTER ==
+  legit_routine: trigger=amount_anomaly, amount=42.81 -> low tier -> chain ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'nvidia/nemotron-3-ultra-550b-a55b:free']
+  alert A001 v=v2 source=agent model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free -> APPROVE (rule_score=0, 0.0s)
+    reasons: ['model agrees with rule engine']
+  fraud_clear: trigger=high_risk_merchant, amount=432.84 -> high tier -> chain ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free']
+  alert A020 v=v2 source=agent model=nvidia/nemotron-3-ultra-550b-a55b:free -> DECLINE (rule_score=140, 0.0s)
+    reasons: ['model agrees with rule engine']
+
+== 4. HUMAN REVIEW + 60 s TIMEOUT ==
+queue: [('A001', 1797659960.535452), ('A037', 1797659960.535452)]
+analyst signed off A001 | no action on A037 -> advancing clock 61 s
+timed out -> ['A037'] (routed to senior queue as 'escalate_senior'; never auto approve/decline)
+[('A001', 'signed_off', 'approve'), ('A037', 'timeout_escalated', 'escalate_senior')]

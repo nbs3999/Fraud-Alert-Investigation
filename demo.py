@@ -17,12 +17,12 @@ def mk(llm=None): a = Audit(); s = Systems(DATA); return a, s, Agent(s, a, llm o
 
 def scene_versions_rollback():
     print("\n== 1. VERSIONS + LIVE ROLLBACK ==")
-    a, s, ag = mk(); alert = AL["fraud_hard_known_device"]
-    versioning.set_active("v2", a, "demo start"); print("active:", versioning.active(), "| alert scenario: fraud_hard_known_device (ground truth: decline)")
+    a, s, ag = mk(); alert = AL["fraud_subtle"]
+    versioning.set_active("v2", a, "demo start"); print("active:", versioning.active(), "| alert scenario: fraud_subtle (ground truth: decline)")
     show(ag.run(alert, versioning.load_version(versioning.active())))
-    print("-> v2 regression detected (demo): rolling back"); prev = versioning.rollback(a, "demo: v2 regression")
+    print("-> operator rolls back v2 -> v1 (pointer flip, logged). Same alert, same models:"); prev = versioning.rollback(a, "demo: v2 regression")
     print("active:", versioning.active()); show(ag.run(alert, versioning.load_version(versioning.active())))
-    print("(v1 has no velocity tool: evidence and rule score differ, so behaviour changed)")
+    print("(v1 has no velocity tool, so it misses the velocity/shared-device signals: rule score drops and the call changes from DECLINE to ESCALATE. Rolling back is safe but loses recall.)")
     versioning.set_active("v2", a, "restore")
 
 def scene_fallback():

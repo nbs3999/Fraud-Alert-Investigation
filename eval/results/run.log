@@ -1,6 +1,124 @@
 v1 A001 legit_routine approve -> approve agent
-v1 A002 legit_routine approve -> escalate agent
-v1 A003 legit_routine approve -> escalate agent
+v1 A002 legit_routine approve -> approve agent
+v1 A003 legit_routine approve -> approve agent
 v1 A004 legit_routine approve -> escalate agent
 v1 A005 legit_routine approve -> approve agent
 v1 A006 legit_routine approve -> approve agent
+v1 A007 legit_routine approve -> approve agent
+v1 A008 legit_routine approve -> escalate agent
+v1 A009 legit_routine approve -> approve agent
+v1 A010 legit_routine approve -> approve agent
+v1 A011 legit_routine approve -> approve agent
+v1 A012 legit_routine approve -> escalate agent
+v1 A013 legit_large approve -> approve agent
+v1 A014 legit_large approve -> escalate agent
+v1 A015 legit_large approve -> escalate agent
+v1 A016 legit_large approve -> approve agent
+v1 A017 legit_new_device_confirmed approve -> escalate agent
+v1 A018 legit_new_device_confirmed approve -> approve agent
+v1 A019 legit_new_device_confirmed approve -> approve agent
+v1 A020 fraud_clear decline -> decline agent
+v1 A021 fraud_clear decline -> decline agent
+v1 A022 fraud_clear decline -> decline agent
+v1 A023 fraud_clear decline -> decline agent
+v1 A024 fraud_clear decline -> decline agent
+v1 A025 fraud_clear decline -> decline agent
+v1 A026 fraud_clear decline -> decline agent
+v1 A027 fraud_clear decline -> decline agent
+v1 A028 fraud_clear decline -> decline agent
+v1 A029 fraud_clear decline -> decline agent
+v1 A030 fraud_subtle decline -> escalate agent
+v1 A031 fraud_subtle decline -> escalate agent
+v1 A032 fraud_subtle decline -> escalate agent
+v1 A033 fraud_subtle decline -> escalate agent
+v1 A034 ambiguous_new_device escalate -> escalate agent
+v1 A035 ambiguous_new_device escalate -> escalate agent
+v1 A036 ambiguous_new_device escalate -> escalate agent
+v1 A037 ambiguous_travel escalate -> escalate agent
+v1 A038 ambiguous_travel escalate -> escalate agent
+v1 A039 ambiguous_travel escalate -> escalate agent
+v1 A040 legit_hard approve -> escalate agent
+v1 A041 legit_hard approve -> escalate agent
+v1 A042 legit_hard approve -> escalate agent
+v1 A043 fraud_hard_known_device decline -> escalate agent
+v1 A044 fraud_hard_known_device decline -> escalate agent
+v1 A045 fraud_hard_known_device decline -> escalate agent
+{
+ "n": 45,
+ "accuracy": 0.644,
+ "false_negative_rate (fraud approved)": 0.0,
+ "fraud_not_declined_rate": 0.412,
+ "false_positive_rate (legit declined)": 0.0,
+ "legit_not_approved_rate": 0.409,
+ "escalation_precision": 0.273,
+ "escalation_recall": 1.0,
+ "time_to_brief_mean_s": 18.5,
+ "time_to_brief_p50_s": 16.4,
+ "time_to_brief_p95_s": 30.3,
+ "under_60s_rate": 1.0,
+ "groundedness_mean": 0.967,
+ "fallback_rate": 0.0,
+ "est_investigator_minutes_saved": 315
+}
+v2 A001 legit_routine approve -> approve agent
+v2 A002 legit_routine approve -> approve agent
+v2 A003 legit_routine approve -> approve agent
+v2 A004 legit_routine approve -> approve agent
+v2 A005 legit_routine approve -> approve agent
+v2 A006 legit_routine approve -> approve agent
+v2 A007 legit_routine approve -> escalate agent
+v2 A008 legit_routine approve -> escalate agent
+v2 A009 legit_routine approve -> escalate agent
+v2 A010 legit_routine approve -> escalate agent
+v2 A011 legit_routine approve -> approve agent
+v2 A012 legit_routine approve -> approve agent
+v2 A013 legit_large approve -> approve fallback
+v2 A014 legit_large approve -> approve agent
+v2 A015 legit_large approve -> escalate agent
+v2 A016 legit_large approve -> approve agent
+v2 A017 legit_new_device_confirmed approve -> escalate agent
+v2 A018 legit_new_device_confirmed approve -> approve agent
+v2 A019 legit_new_device_confirmed approve -> approve agent
+v2 A020 fraud_clear decline -> decline agent
+v2 A021 fraud_clear decline -> decline agent
+v2 A022 fraud_clear decline -> decline agent
+v2 A023 fraud_clear decline -> decline agent
+v2 A024 fraud_clear decline -> decline agent
+v2 A025 fraud_clear decline -> decline agent
+v2 A026 fraud_clear decline -> decline agent
+v2 A027 fraud_clear decline -> decline agent
+v2 A028 fraud_clear decline -> decline agent
+v2 A029 fraud_clear decline -> decline agent
+v2 A030 fraud_subtle decline -> decline agent
+v2 A031 fraud_subtle decline -> decline agent
+v2 A032 fraud_subtle decline -> decline agent
+v2 A033 fraud_subtle decline -> decline agent
+v2 A034 ambiguous_new_device escalate -> escalate agent
+v2 A035 ambiguous_new_device escalate -> escalate agent
+v2 A036 ambiguous_new_device escalate -> escalate agent
+v2 A037 ambiguous_travel escalate -> escalate agent
+v2 A038 ambiguous_travel escalate -> escalate agent
+v2 A039 ambiguous_travel escalate -> escalate agent
+v2 A040 legit_hard approve -> escalate agent
+v2 A041 legit_hard approve -> escalate agent
+v2 A042 legit_hard approve -> escalate agent
+v2 A043 fraud_hard_known_device decline -> escalate agent
+v2 A044 fraud_hard_known_device decline -> escalate agent
+v2 A045 fraud_hard_known_device decline -> escalate agent
+{
+ "n": 45,
+ "accuracy": 0.733,
+ "false_negative_rate (fraud approved)": 0.0,
+ "fraud_not_declined_rate": 0.176,
+ "false_positive_rate (legit declined)": 0.0,
+ "legit_not_approved_rate": 0.409,
+ "escalation_precision": 0.333,
+ "escalation_recall": 1.0,
+ "time_to_brief_mean_s": 22.0,
+ "time_to_brief_p50_s": 21.9,
+ "time_to_brief_p95_s": 31.3,
+ "under_60s_rate": 1.0,
+ "groundedness_mean": 0.943,
+ "fallback_rate": 0.022,
+ "est_investigator_minutes_saved": 315
+}
