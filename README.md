@@ -7,6 +7,60 @@ Case Study 2 (upGrad / PwC, AI Engineer track). A tool-calling agent investigate
 - Out of scope (by design): freezing cards, moving money, contacting customers.
 - Models: free open-weights models via OpenRouter (no paid cloud, no Ollama). Low tier `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, high tier `nvidia/nemotron-3-ultra-550b-a55b:free`. Other free models returned 404/429 on this account. Licences: see each model's OpenRouter card (not verified here).
 
+## What has been built (status: complete, all graded items working)
+| Area | Delivered |
+|---|---|
+| Agent | Plan -> scoped tool calls -> rule-engine risk signals -> RAG (policy + precedent) -> cited brief -> guardrails -> human sign-off. 5 tools (4 required + `get_velocity_features`), max 6 planned steps |
+| Tool Gateway | Scope lock (this alert's customer only), arg allow-list and type/range checks, per-version tool enablement, PII minimization, timeout/retry, audit of every call |
+| Safety floor | Deterministic rule engine. The model can confirm the rules or escalate; it can never approve against them. Low confidence, ungrounded citations or missing evidence force escalate |
+| Versions / rollback | v1 and v2 differ in tools, thresholds and confidence; rollback is a logged pointer flip (UI + CLI) |
+| Fallback | Rules triage on model outage or tool timeout, labelled `source=fallback`. Missing evidence never approves |
+| Model router | Risk-tier policy across two models with failover, then rules |
+| Human review | Queue, sign-off, 60 s timeout to senior queue (never auto approve/decline), feedback labels |
+| Evaluation | 45 labelled synthetic alerts, 9 scenarios, KPI table per version, threshold sweep, groundedness, rules-only baseline |
+| Red-team | 22 checks over all 5 required classes (scripted fooled-model attackers + the real model) |
+| UI | Streamlit multi-page app covering all 10 architecture layers |
+| Tests | 8 unit tests |
+| Not built | LLM-as-judge, embedding retrieval (BM25 is used), real graph DB (dict adjacency), background worker for the 60 s timer (it runs while the Human review page is open) |
+
+## Models and stack
+- **LLM access:** OpenRouter (OpenAI-compatible API), free tier, key in the gitignored `.env`. No Ollama, no paid cloud.
+- **Low tier (simple alerts):** `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`.
+- **High tier (high-risk merchant, velocity spike, or amount >= 250):** `nvidia/nemotron-3-ultra-550b-a55b:free`.
+- Each tier fails over to the other model, then to the rules fallback. Other free models returned 404 or 429 on this account.
+- **Calls:** planner temperature 0.2, brief writer 0.1, `max_tokens` 4000 (reasoning models need room), JSON-only replies, 45 s timeout, 3 attempts with backoff on 429/502/503, disk response cache.
+- **Code:** Python 3.11+. The core (agent, gateway, rules, BM25 retrieval, SQLite audit) uses only the standard library plus `requests`. The UI needs `streamlit` and `pandas`.
+- **Data:** 100% synthetic, seeded generator (seed 42). 60 customers, 842 transactions, 13 merchants, 9 case notes, 6 precedents, 45 labelled alerts.
+- **Licences:** check each model's OpenRouter card; not verified here.
+
+## How to use the app: one 10-minute workflow
+Start it: `.venv/bin/streamlit run app.py` and open http://localhost:8501. It is **not a chatbot**. It is an alert workbench: alert inbox -> brief -> human sign-off.
+1. **Clear fraud.** Investigate -> *Demo alerts* -> "Clear fraud" (A020). After about 20 s the brief says DECLINE (high tier, nemotron-ultra; new device + high-risk merchant). Click **Decline** to sign off.
+2. **Routine alert.** Pick "Routine purchase" (A001): APPROVE on the low tier (nemotron-nano). Steps 1-2 show the router choosing different models.
+3. **Human-review timeout.** Pick "Ambiguous (travel)" (A037) and do not sign off. On **Human review**, after 60 s it moves to the senior queue as `escalate_senior`.
+4. **Live rollback.** Reliability -> Live rollback demo -> "Subtle fraud" (A030) -> **Run v2 -> rollback -> v1**. v2 says DECLINE, v1 says ESCALATE (no velocity tool).
+5. **Live fallback.** Reliability -> **All models down**, then Investigate -> *Re-run this alert* on A020: badge `fallback`, still DECLINE from the rules. Then time out a tool (e.g. `get_merchant_risk`) and re-run. Clear failures in the sidebar.
+6. **Numbers.** Evaluation (KPIs, confusion matrix, sweep) and Test execution (red-team, 22/22).
+
+Free-tier models are rate-limited: a brief can take longer than 20 s or fall back.
+
+## UI pages and the 10 layers
+| Layer | Page |
+|---|---|
+| 1 KPIs | Overview, Evaluation |
+| 2 External systems | Systems & events (failures injected from Reliability) |
+| 3 Ingestion and events | Systems & events, Investigate timeline |
+| 4 Human review and feedback | Human review (automatic 60 s sweep) |
+| 5 Test execution | Test execution |
+| 6 Results and analysis | Evaluation |
+| 7 Knowledge and data | Knowledge & data (policy vault, two indexes, shared-device graph, metadata DB) |
+| 8 Observability and auto-correction | Observability, Reliability (regression check -> rollback) |
+| 9 LLM evaluation | Evaluation -> LLM evaluation |
+| 10 Dashboards and alerts | Observability |
+
+## Repo layout
+`copilot/` agent, gateway, rules, RAG, router, versioning, review, monitor | `config/` v1, v2, router, active pointer | `app.py` + `app_pages/` + `ui/` Streamlit | `eval/` harness and results | `redteam/` harness and log | `policies/` fraud policy | `data/synthetic/` generated data | `tests/` | `demo.py` CLI demo scenes | `CLAUDE.md` plan and diagrams.
+
 ## Reproduce (Python 3.11+; the core is stdlib-only)
 ```bash
 git clone https://github.com/nbs3999/Fraud-Alert-Investigation.git && cd Fraud-Alert-Investigation
