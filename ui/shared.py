@@ -25,7 +25,11 @@ def boot():
     audit = Audit(p("data", "runtime", "audit.sqlite")); systems = Systems(data); llm = LLMClient()
     return {"data": data, "audit": audit, "systems": systems, "llm": llm, "agent": Agent(systems, audit, llm)}
 
-def S(): return boot()
+def S():
+    # If the audit DB file was deleted or replaced under a running server, reopen it instead of writing to an orphaned file.
+    b = boot(); path = p("data", "runtime", "audit.sqlite")
+    if not os.path.exists(path): boot.clear(); b = boot()
+    return b
 def alerts(): return {a["alert_id"]: a for a in S()["data"]["alerts"]}
 
 def init_state():
