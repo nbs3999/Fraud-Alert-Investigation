@@ -44,6 +44,34 @@ Start it: `.venv/bin/streamlit run app.py` and open http://localhost:8501. It is
 
 Free-tier models are rate-limited: a brief can take longer than 20 s or fall back.
 
+## Trigger the end-to-end flow
+One alert goes through: intake and scope lock -> router -> planner -> scoped tool calls -> rule signals -> RAG -> cited brief -> guardrails -> review queue -> human sign-off. There are three ways to start it.
+
+**1. UI (recommended).** `.venv/bin/streamlit run app.py` -> **Investigate** -> *Take next new alert* (or click a row) -> read the brief -> **Approve / Decline / Escalate**.
+
+**2. One command.**
+```bash
+python3 investigate.py A020 v2                       # build the brief; stays pending_human_review
+python3 investigate.py A020 v2 --signoff decline     # same, plus the human sign-off
+python3 investigate.py A030 v1                       # same alert on the older version
+```
+Alert ids are A001 to A045 (see `data/synthetic/alerts.json`). Add `--analyst NAME` to record who signed off.
+
+**3. From Python.**
+```python
+from copilot.config import p, load_json
+from copilot.audit import Audit
+from copilot.systems import Systems
+from copilot.agent import Agent
+from copilot import versioning, review
+data = {k: load_json(p("data", "synthetic", f"{k}.json")) for k in ["merchants", "customers", "transactions", "case_notes", "alerts"]}
+audit = Audit(); agent = Agent(Systems(data), audit)
+brief = agent.run(data["alerts"][19], versioning.load_version("v2"))   # alert A020
+review.enqueue(audit, brief)                                          # waits for a human
+review.sign_off(audit, brief["alert_id"], "decline", "analyst_1")     # the only way to finalize
+```
+In real use, a fraud system would push flagged transactions into the queue. Here the 45 alerts are synthetic and the button or command is the trigger. The 60 s timeout and sign-off apply identically in all three. `python3 demo.py all` runs the four graded scenes (rollback, fallback, router, review) in one go.
+
 ## UI pages and the 10 layers
 | Layer | Page |
 |---|---|
@@ -70,6 +98,7 @@ python3 -m copilot.datagen                   # optional: regenerate synthetic da
 python3 eval/run_eval.py v1 v2 --rules-only    # instant, no network
 python3 eval/run_eval.py v1 v2                 # real models, ~40 min on free tier (responses cached in data/cache)
 python3 redteam/run_redteam.py                 # all 5 attack classes (NO_REAL=1 skips real-model runs)
+python3 investigate.py A020 v2 --signoff decline  # one alert end to end (see below)
 python3 demo.py all                            # versions/rollback, fallback, router, human review
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app/streamlit_app.py   # analyst UI + all 10 layers
