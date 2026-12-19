@@ -14,8 +14,8 @@
 ## Analysis
 - **Safety:** neither real-model version approved a fraud or declined a legitimate customer. Guardrails turn disagreement into escalate.
 - **v1 vs v2:** v2 fixes the 4 `fraud_subtle` alerts (escalate -> decline) because the velocity tool adds +30 rule points, and resolves several routine alerts. Both versions escalate the 3 `fraud_hard_known_device` alerts instead of declining; v1's rules alone would approve them (the rules-only FN of 17.6%), so the model's escalation is what protects v1.
-- **Remaining misses (12 in v2, all safe escalates):** 5 routine/large/confirmed-device legit alerts where the model's confidence fell below 0.6-0.7 or a citation was ungrounded; 3 `legit_hard` and 3 `fraud_hard_known_device` alerts that are genuinely ambiguous without context.
+- **Remaining misses (12 in v2, all safe escalates):** 6 routine/large/confirmed-device legit alerts where the model's confidence fell below 0.6-0.7 or a citation was ungrounded; 3 `legit_hard` and 3 `fraud_hard_known_device` alerts that are genuinely ambiguous without context.
 - **Rules beat the model on accuracy** here because labels and rules share a designer (circularity). The model contributes a cited brief and extra caution, not better labels.
 - **Threshold sweep (v2):** accuracy 75.6% at 0.5-0.7, 73.3% at 0.8, 64.4% at 0.9; FN 0 throughout. Keep 0.60.
-- **Prompt bug:** before defining labels in the writer prompt, v1 scored 53.3% because the model used "decline" to mean "no investigation needed" on 11 routine alerts.
+- **Prompt bug:** before defining labels in the writer prompt, v1 scored 53.3% because the model used "decline" to mean "no investigation needed" on several routine alerts.
 - **Rollback:** v2 does not regress on these numbers, so rollback is demonstrated as a control (A030: DECLINE -> ESCALATE), not justified by a metric drop. The auto-correction check would trigger only if v2's FN rate exceeded v1's by more than 5 points.

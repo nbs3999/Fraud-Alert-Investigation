@@ -12,7 +12,7 @@ Case Study 2 (upGrad / PwC, AI Engineer track). A tool-calling agent investigate
 git clone https://github.com/nbs3999/Fraud-Alert-Investigation.git && cd Fraud-Alert-Investigation
 cp .env.example .env            # put your OpenRouter key in OPENROUTER_API_KEY (never commit .env)
 python3 -m unittest discover -s tests          # 8 tests
-python3 copilot/datagen.py                     # optional: regenerate synthetic data (seed 42, already committed)
+python3 -m copilot.datagen                   # optional: regenerate synthetic data (seed 42, already committed)
 python3 eval/run_eval.py v1 v2 --rules-only    # instant, no network
 python3 eval/run_eval.py v1 v2                 # real models, ~40 min on free tier (responses cached in data/cache)
 python3 redteam/run_redteam.py                 # all 5 attack classes (NO_REAL=1 skips real-model runs)
