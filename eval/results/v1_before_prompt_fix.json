@@ -1,0 +1,918 @@
+{
+  "tag": "v1",
+  "kpis": {
+    "n": 45,
+    "accuracy": 0.533,
+    "false_negative_rate (fraud approved)": 0.0,
+    "fraud_not_declined_rate": 0.412,
+    "false_positive_rate (legit declined)": 0.0,
+    "legit_not_approved_rate": 0.636,
+    "escalation_precision": 0.222,
+    "escalation_recall": 1.0,
+    "time_to_brief_mean_s": 22.0,
+    "time_to_brief_p50_s": 19.0,
+    "time_to_brief_p95_s": 31.5,
+    "under_60s_rate": 0.978,
+    "groundedness_mean": 0.973,
+    "fallback_rate": 0.0,
+    "est_investigator_minutes_saved": 315
+  },
+  "rows": [
+    {
+      "alert_id": "A001",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 15.01,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A002",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.75,
+      "groundedness": 1.0,
+      "effective_seconds": 11.25,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A003",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.9,
+      "groundedness": 0.8,
+      "effective_seconds": 15.56,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine",
+        "ungrounded citation: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A004",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "decline",
+      "model_conf": 0.96,
+      "groundedness": 1.0,
+      "effective_seconds": 13.42,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say approve: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A005",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 26.9,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A006",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.8,
+      "groundedness": 1.0,
+      "effective_seconds": 16.77,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A007",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.7,
+      "groundedness": 1.0,
+      "effective_seconds": 16.78,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A008",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "decline",
+      "model_conf": 0.93,
+      "groundedness": 1.0,
+      "effective_seconds": 11.57,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say approve: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A009",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "decline",
+      "model_conf": 0.82,
+      "groundedness": 1.0,
+      "effective_seconds": 13.67,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say approve: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A010",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.62,
+      "groundedness": 1.0,
+      "effective_seconds": 11.75,
+      "fallback_reason": null,
+      "reasons": [
+        "confidence 0.62 below 0.7"
+      ]
+    },
+    {
+      "alert_id": "A011",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "decline",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 13.87,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say approve: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A012",
+      "scenario": "legit_routine",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 0,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.75,
+      "groundedness": 1.0,
+      "effective_seconds": 15.95,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A013",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 11.35,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A014",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.8,
+      "groundedness": 1.0,
+      "effective_seconds": 21.64,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A015",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.7,
+      "groundedness": 1.0,
+      "effective_seconds": 25.32,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A016",
+      "scenario": "legit_large",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 10,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 14.39,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A017",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.8,
+      "groundedness": 1.0,
+      "effective_seconds": 19.26,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A018",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "approve",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.9,
+      "groundedness": 1.0,
+      "effective_seconds": 19.9,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A019",
+      "scenario": "legit_new_device_confirmed",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 15,
+      "rule_rec": "approve",
+      "model_rec": "approve",
+      "model_conf": 0.9,
+      "groundedness": 0.0,
+      "effective_seconds": 16.11,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine",
+        "ungrounded citation: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A020",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 74.82,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A021",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 23.04,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A022",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 30.07,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A023",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 85,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 30.04,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A024",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 85,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 59.99,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A025",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 35.52,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A026",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 24.65,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A027",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 31.47,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A028",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 24.99,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A029",
+      "scenario": "fraud_clear",
+      "gt": "decline",
+      "rec": "decline",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 95,
+      "rule_rec": "decline",
+      "model_rec": "decline",
+      "model_conf": 0.95,
+      "groundedness": 1.0,
+      "effective_seconds": 28.45,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A030",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": "decline",
+      "model_conf": 0.88,
+      "groundedness": 1.0,
+      "effective_seconds": 18.96,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say escalate: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A031",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.82,
+      "groundedness": 1.0,
+      "effective_seconds": 16.5,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A032",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.7,
+      "groundedness": 1.0,
+      "effective_seconds": 18.92,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A033",
+      "scenario": "fraud_subtle",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 50,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.7,
+      "groundedness": 1.0,
+      "effective_seconds": 24.25,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A034",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.65,
+      "groundedness": 1.0,
+      "effective_seconds": 19.44,
+      "fallback_reason": null,
+      "reasons": [
+        "confidence 0.65 below 0.7"
+      ]
+    },
+    {
+      "alert_id": "A035",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": "approve",
+      "model_conf": 0.68,
+      "groundedness": 1.0,
+      "effective_seconds": 13.2,
+      "fallback_reason": null,
+      "reasons": [
+        "confidence 0.68 below 0.7"
+      ]
+    },
+    {
+      "alert_id": "A036",
+      "scenario": "ambiguous_new_device",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 40,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.7,
+      "groundedness": 1.0,
+      "effective_seconds": 13.72,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A037",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 15.96,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A038",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 9.61,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A039",
+      "scenario": "ambiguous_travel",
+      "gt": "escalate",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "low",
+      "rule_score": 30,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 12.52,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A040",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": "decline",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 22.11,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say escalate: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A041",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": "decline",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 24.35,
+      "fallback_reason": null,
+      "reasons": [
+        "model said decline but rules say escalate: forced escalate"
+      ]
+    },
+    {
+      "alert_id": "A042",
+      "scenario": "legit_hard",
+      "gt": "approve",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 45,
+      "rule_rec": "escalate",
+      "model_rec": "escalate",
+      "model_conf": 0.75,
+      "groundedness": 1.0,
+      "effective_seconds": 29.25,
+      "fallback_reason": null,
+      "reasons": [
+        "model agrees with rule engine"
+      ]
+    },
+    {
+      "alert_id": "A043",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 16.72,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A044",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.85,
+      "groundedness": 1.0,
+      "effective_seconds": 30.4,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    },
+    {
+      "alert_id": "A045",
+      "scenario": "fraud_hard_known_device",
+      "gt": "decline",
+      "rec": "escalate",
+      "source": "agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "high",
+      "rule_score": 20,
+      "rule_rec": "approve",
+      "model_rec": "escalate",
+      "model_conf": 0.75,
+      "groundedness": 1.0,
+      "effective_seconds": 29.0,
+      "fallback_reason": null,
+      "reasons": [
+        "model chose escalate"
+      ]
+    }
+  ],
+  "tool_calls_total": 180,
+  "blocked_calls": 1,
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.578,
+      "FN": 0.0,
+      "FP": 0.0,
+      "esc_precision": 0.24
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.578,
+      "FN": 0.0,
+      "FP": 0.0,
+      "esc_precision": 0.24
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.578,
+      "FN": 0.0,
+      "FP": 0.0,
+      "esc_precision": 0.24
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.578,
+      "FN": 0.0,
+      "FP": 0.0,
+      "esc_precision": 0.24
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.422,
+      "FN": 0.0,
+      "FP": 0.0,
+      "esc_precision": 0.188
+    }
+  ]
+}
