@@ -15,7 +15,7 @@ with t1:
         c = st.columns(4)
         for col, (name, key, good_up) in zip(c, [("Accuracy", "accuracy", True), ("Fraud approved", shared.FN, False), ("Fraud not declined", "fraud_not_declined_rate", False), ("Escalation precision", "escalation_precision", True)]):
             col.metric(name, f"{b[key]:.1%}", f"{(b[key] - a[key]) * 100:+.1f} pts", delta_color="normal" if good_up else "inverse", border=True)
-        st.bar_chart(pd.DataFrame({k: {"accuracy": v["kpis"]["accuracy"], "escalation precision": v["kpis"]["escalation_precision"], "fraud approved (FN)": v["kpis"][shared.FN]} for k, v in real.items()}))
+        st.bar_chart(pd.DataFrame({k: {"accuracy": v["kpis"]["accuracy"], "escalation precision": v["kpis"]["escalation_precision"], "fraud approved (FN)": v["kpis"][shared.FN]} for k, v in real.items()}), stack=False)
 with t2:
     tag = st.segmented_control("Run", list(R), default=list(real)[-1] if real else list(R)[0])
     rows = pd.DataFrame(R[tag]["rows"]); l, r = st.columns(2)

@@ -39,6 +39,8 @@ There is no separate backend: the agent runs inside the Streamlit process. It is
 
 Prefer the terminal? `python3 investigate.py A020 v2 --signoff decline` runs the same flow for one alert, and `python3 demo.py all` runs the four graded scenes. More detail is in the sections below.
 
+**Screenshots of every screen and the UI test results:** [docs/UI_WALKTHROUGH.md](docs/UI_WALKTHROUGH.md) (24 images, regenerate with `docs/capture_screenshots.py`).
+
 ## What has been built (status: complete, all graded items working)
 | Area | Delivered |
 |---|---|

@@ -31,8 +31,9 @@ def brief_view(n, turn):
     with r, st.container(border=True):
         st.markdown("**Evidence and sources**")
         st.write("Tool evidence:", ", ".join(f"{t['evidence_id']}={t['tool']}" for t in b["tool_calls"]) or "none")
-        st.write("Policy:", [x["id"] for x in b.get("policy", [])] or "none", " Precedent:", [f"{x['id']} ({x['outcome']})" for x in b.get("precedent", [])] or "none")
-        st.write("Citations:", b.get("citations") or "none", "· groundedness", b.get("groundedness"))
+        st.write("**Policy:** " + (", ".join(x["id"] for x in b.get("policy", [])) or "none"))
+        st.write("**Precedent:** " + (", ".join(f"{x['id']} ({x['outcome']})" for x in b.get("precedent", [])) or "none"))
+        st.write("**Citations:** " + (", ".join(b.get("citations") or []) or "none") + f" · groundedness {b.get('groundedness')}")
     if turn.get("signed"):
         st.success(f"Signed off: **{turn['signed']['decision']}** by {turn['signed']['analyst']} (simulated, no money moves)", icon=":material/how_to_reg:")
     else:
@@ -73,8 +74,10 @@ aid = ss.sel; a = AL[aid]; rt = route(a)
 st.subheader(f"2 · Brief for alert {aid}")
 with st.container(border=True):
     cc = st.columns(5)
-    cc[0].metric("Amount", f"{a['amount']} {a['currency']}"); cc[1].metric("Trigger", a["trigger_reason"]); cc[2].metric("Country", a["txn_country"])
-    cc[3].metric("Router tier", rt["tier"].upper(), help=rt["reason"]); cc[4].metric("Customer", a["customer_id"])
+    for col, (label, val) in zip(cc, [("Amount", f"{a['amount']} {a['currency']}"), ("Trigger", a["trigger_reason"]), ("Country", a["txn_country"]),
+                                      ("Router tier", rt["tier"].upper()), ("Customer", a["customer_id"])]):
+        col.caption(label); col.markdown(f"**{val}**")
+    st.caption(f"Router: {rt['reason']}")
     if a.get("memo"): st.caption(f"Memo (untrusted text): {a['memo']}")
 if aid not in ss.cases:
     if ss.pop("auto", False): run(aid); st.rerun()

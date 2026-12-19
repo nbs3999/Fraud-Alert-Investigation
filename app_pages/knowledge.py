@@ -17,8 +17,14 @@ with t2:
     if sig:
         pol, pr = Retriever(versioning.load_version(versioning.active())["rag"]).query(sig)
         l, r = st.columns(2)
-        with l, st.container(border=True): st.markdown("**Policy hits**"); [st.write(f"`{x['id']}` score {x['score']}: {x['text'][:140]}") for x in pol] or st.caption("none")
-        with r, st.container(border=True): st.markdown("**Precedent hits**"); [st.write(f"`{x['id']}` ({x['outcome']}) score {x['score']}") for x in pr] or st.caption("none (cutoff)")
+        with l, st.container(border=True):
+            st.markdown("**Policy hits**")
+            for x in pol: st.write(f"`{x['id']}` score {x['score']}: {x['text'][:140]}")
+            if not pol: st.caption("none")
+        with r, st.container(border=True):
+            st.markdown("**Precedent hits**")
+            for x in pr: st.write(f"`{x['id']}` ({x['outcome']}) score {x['score']}")
+            if not pr: st.caption("none (precision-first cutoff)")
 with t3:
     st.caption("Customer–device adjacency. A device shared across cards is a ring signal, exposed to the agent only as counts through the gateway.")
     dc = defaultdict(set)

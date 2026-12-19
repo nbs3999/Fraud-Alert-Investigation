@@ -34,7 +34,7 @@ with st.container(border=True):
             with col, st.container(border=True):
                 st.caption(t); st.markdown(f"### {b['version'].upper()} → :{shared.REC_COLOR[b['recommendation']]}[{b['recommendation'].upper()}]")
                 st.caption(f"rule score {b['rule_score']} · tools: {len(b['tool_calls'])} · source {b['source']} · {b['seconds']} s")
-                st.write(b.get("rationale", "")[:300])
+                r_ = b.get("rationale", ""); st.write(r_ if len(r_) <= 420 else r_[:420].rsplit(" ", 1)[0] + "…")
 
 st.divider(); st.subheader("Fallback: simulate failures")
 st.caption("Every brief marks its source. On any model or tool failure the deterministic rules triage answers instead; missing evidence never approves.")
@@ -60,4 +60,5 @@ if len(real) >= 2:
     ks = list(real)
     if st.button("Check for regression (v2 vs v1)", icon=":material/policy:"):
         res = monitor.auto_correct(real[ks[-1]]["kpis"], real[ks[0]]["kpis"], S["audit"])
-        st.warning(f"Regression: auto-rolled back to {res}") if res else st.success("No regression: the FN rate did not worsen. Version kept.")
+        if res: st.warning(f"Regression: auto-rolled back to {res}")
+        else: st.success("No regression: the FN rate did not worsen. Version kept.")

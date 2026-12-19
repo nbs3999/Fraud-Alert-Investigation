@@ -12,15 +12,20 @@ for col, (n, v) in zip(c, [("Briefs", cnt.get("brief.ready", 0)), ("Tool calls",
                            ("Fallbacks", cnt.get("fallback.triggered", 0)), ("Model failures", cnt.get("llm.failed", 0)), ("Review backlog", bk["depth"])]): col.metric(n, v, border=True)
 st.subheader("Alert rules")
 banners = [(t, x) for t, r in real.items() for x in monitor.kpi_alerts(r["kpis"])] + ([("queue", ("critical", "Review backlog older than 60 s", "sweep to senior queue"))] if bk["breach"] else [])
-for tag, (sev, msg, act) in banners: (st.error if sev == "critical" else st.warning)(f"[{tag}] {msg} → {act}", icon=":material/notification_important:")
+for tag, (sev, msg, act) in banners:
+    show = st.error if sev == "critical" else st.warning
+    show(f"[{tag}] {msg} → {act}", icon=":material/notification_important:")
 if not banners: st.success("All rules within target.", icon=":material/check_circle:")
 st.caption(f"Rules: {monitor.RULES}")
 ev = A.events(); l, r = st.columns(2)
 with l, st.container(border=True):
-    st.markdown("**Events by type**"); st.bar_chart(pd.Series(cnt)) if cnt else st.caption("No events yet.")
+    st.markdown("**Events by type**")
+    if cnt: st.bar_chart(pd.Series(cnt))
+    else: st.caption("No events yet.")
 with r, st.container(border=True):
     models = Counter(e["model"].split("/")[-1] for e in ev if e["type"] == "llm.call"); st.markdown("**Router split (model calls)**")
-    st.bar_chart(pd.Series(models)) if models else st.caption("No model calls yet.")
+    if models: st.bar_chart(pd.Series(models))
+    else: st.caption("No model calls yet.")
 briefs = pd.DataFrame([e for e in ev if e["type"] == "brief.ready"])
 if len(briefs):
     l, r = st.columns(2)

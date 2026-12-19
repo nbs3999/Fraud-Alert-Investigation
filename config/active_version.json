@@ -1,1 +1,7 @@
-{"active": "v2", "history": ["v1", "v2"]}
+{
+  "active": "v2",
+  "history": [
+    "v1",
+    "v2"
+  ]
+}

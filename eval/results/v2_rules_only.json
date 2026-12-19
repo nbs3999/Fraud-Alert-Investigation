@@ -88,7 +88,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -107,7 +107,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -126,7 +126,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -145,7 +145,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -202,7 +202,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -221,7 +221,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -240,7 +240,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-ultra-550b-a55b:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -278,7 +278,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -297,7 +297,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -411,7 +411,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -449,7 +449,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -563,7 +563,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
@@ -867,7 +867,7 @@
       "model_rec": null,
       "model_conf": null,
       "groundedness": 1.0,
-      "effective_seconds": 0.0,
+      "effective_seconds": 0.01,
       "fallback_reason": "planner: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free unavailable (simulated outage)",
       "reasons": [
         "fallback"
