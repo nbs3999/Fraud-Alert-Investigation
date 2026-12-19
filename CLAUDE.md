@@ -8,7 +8,7 @@ Repo: https://github.com/nbs3999/Fraud-Alert-Investigation.git (commit and push 
 | Topic | Decision |
 |---|---|
 | Use case | Tool-calling agent that assembles an investigation brief, drafts a recommendation (approve / decline / escalate), and requires **mandatory human analyst sign-off**. The copilot never finalizes anything. |
-| LLM access | **OpenRouter** (OpenAI-compatible API). Two or more models behind the router. |
+| LLM access | **Open-source first, no cloud subscription.** Model A: local open-weights model via **Ollama**. Model B: an open-weights model on **OpenRouter** (prefer `:free` variants, e.g. Llama / Qwen / Mistral / DeepSeek family, verified at build time). Both speak the OpenAI-compatible API, so one client class covers both. See section 12. |
 | Stack | Python 3.11+, Streamlit UI, SQLite/JSON synthetic systems, local vector store for RAG. |
 | Tool/RAG split | **Tools-first.** Transactions, device and merchant data come from live tool calls. RAG is used only for fraud-policy text and prior-case precedent, in two separate indexes. |
 | Data | 100% synthetic. No real transaction or customer data anywhere in the repo. |
@@ -331,10 +331,36 @@ Log every tool call during eval and red-team runs. They are evidence for both.
 0. **Review timeout default**: I set it to "escalate to senior queue after 60 s", not approve or decline, because the PDF forbids the copilot acting alone. Confirm this is acceptable.
 0b. Graph DB: in-memory `networkx` (my default, fast) or a real Neo4j instance (heavier)?
 
-1. Which OpenRouter models for the router? Suggested: one cheap model (Haiku-class or similar) and one strong model. Confirm preferences and budget.
-2. Embeddings: a local model (e.g. `sentence-transformers`) so no extra paid API is needed. OK?
+1. Resolved: open-source first (Ollama local plus OpenRouter free open models, section 12). Still to check: is Ollama installed here, and how much RAM/GPU is there?
+2. Resolved: local `sentence-transformers` embeddings.
 3. Vector store: Chroma or FAISS. Default Chroma.
 4. Team: how many learners, so each can submit their own repo copy?
+
+## 12. Open-source-only stack (no paid cloud)
+
+Every component below is free and open source and runs on the laptop. The only network dependency is the optional OpenRouter free tier.
+
+| Concern | Choice | Notes |
+|---|---|---|
+| Local LLM runtime | **Ollama** | Runs open-weights models (small Qwen / Llama / Mistral class, sized to the machine's RAM/GPU). Must support tool/function calling, so check this when picking. |
+| Remote LLM | **OpenRouter free open-weights models** | Free tier has rate limits and models come and go, so treat it as best-effort. Hence the chain: OpenRouter model, then Ollama, then rules fallback. |
+| Router | Own code (`router.py`) | Policy: low risk tier goes to local small model, high risk tier goes to the larger OpenRouter model. Outage fails over to the other, then rules. This also makes the fallback demo genuine. |
+| Embeddings | `sentence-transformers` (e.g. `all-MiniLM-L6-v2` or `bge-small`) | Local. Test on both formal policy text and informal case notes, as the PDF requires. |
+| Vector DB | **Chroma** (or FAISS) | Embedded, no server |
+| Graph DB | **networkx** (default), Neo4j Community optional | |
+| Metadata DB | **SQLite** | |
+| Agent framework | Plain Python tool-calling loop (optionally LangGraph) | A hand-written loop keeps step limits, timeouts and the audit log fully under our control |
+| UI / dashboards | **Streamlit** + Plotly | Optional Prometheus + Grafana only if time allows |
+| Eval | pytest, scikit-learn metrics, own groundedness checks. Optional DeepEval/Ragas (open source) with a local judge model | |
+| Data | `Faker` + own seeded generator | |
+| Config / validation | PyYAML, Pydantic | |
+
+Consequences to plan for:
+- **Small open models are weaker at tool calling and strict JSON.** Mitigate with constrained output (Pydantic validation plus retry once), short prompts, and guardrails that don't trust the model (hard rules override it). Eval numbers will show this honestly.
+- **Latency**: a CPU-only local model may exceed the 60 s target. Measure it, and let the router send slow cases to OpenRouter. If the machine is too slow, document it with the measured numbers.
+- **Free-tier limits**: cache responses in the eval harness (keyed by prompt and version) so re-runs are cheap and reproducible.
+- LLM-as-judge uses a different open model than the writer.
+- Licences: record each model's licence in the README.
 
 ## 11. Working rules for Claude in this repo
 - Never commit `.env`, keys, or any non-synthetic data.
